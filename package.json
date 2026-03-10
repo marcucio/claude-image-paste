@@ -1,0 +1,70 @@
+{
+  "name": "claude-image-paste",
+  "displayName": "Claude Image Paste",
+  "description": "Paste clipboard images into Claude Code terminal sessions, including over Remote SSH. Reads your local clipboard and transfers images to the remote workspace automatically.",
+  "version": "0.1.0",
+  "publisher": "marcucio",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marcucio/claude-image-paste"
+  },
+  "homepage": "https://github.com/marcucio/claude-image-paste#readme",
+  "bugs": {
+    "url": "https://github.com/marcucio/claude-image-paste/issues"
+  },
+  "categories": ["Other"],
+  "keywords": ["claude", "claude-code", "image", "paste", "clipboard", "remote-ssh", "terminal", "screenshot"],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude-image-paste.paste",
+        "title": "Paste Clipboard Image to Terminal"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "claude-image-paste.paste",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "terminalFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Image Paste",
+      "properties": {
+        "claude-image-paste.imageFolderName": {
+          "type": "string",
+          "default": ".claude-images",
+          "description": "Folder name within workspace root to store pasted images"
+        },
+        "claude-image-paste.maxImages": {
+          "type": "number",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 500,
+          "description": "Maximum number of images to keep. Oldest are deleted when exceeded."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}
